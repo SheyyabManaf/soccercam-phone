@@ -20,6 +20,7 @@
   <span id="rate" class="pill run-only">– pictures/s</span>
   <span id="seen" class="pill run-only">Ball seen –</span>
   <span id="angle" class="pill run-only">Mount –</span>
+  <span id="lens" class="pill run-only">Lens –</span>
 </header>
 <footer class="controls">
   <p id="error" class="error" hidden></p>
@@ -32,7 +33,7 @@
       <li>First time only: <a href="soccercam-ca.crt">Install the board certificate</a> → Allow → Close. Then Settings → <b>Profile Downloaded</b> → Install. Then Settings → General → About → <b>Certificate Trust Settings</b> → turn on SoccerCam. (<a id="trust" target="_blank" rel="noopener">Check the board</a> should then open with no warning.)</li>
     </ol>
     <label>Board address <input id="set-board" autocomplete="off" spellcheck="false"></label>
-    <label>Camera field of view (°) <input id="set-hfov" type="number" min="30" max="130" step="1"></label>
+    <label class="check"><input id="set-wide" type="checkbox"> Use the 0.5× wide lens (sees more of the field)</label>
     <label class="check"><input id="set-reverse" type="checkbox"> Turn the other way</label>
     <label class="check"><input id="set-record" type="checkbox"> Record video for scoring</label>
     <button id="save-settings" type="button">Save</button>
