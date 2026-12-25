@@ -3,41 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>SoccerCam test</title>
-<script src="coi-serviceworker.min.js"></script>
+<title>SoccerCam</title>
 <link rel="stylesheet" href="style.css">
+<script src="boot.js" defer></script>
 </head>
 <body data-running="no">
 <main class="stage">
   <video id="video" playsinline muted></video>
   <div id="ring" class="ring" hidden></div>
-  <div class="portrait-hint">Turn the phone sideways</div>
 </main>
 <header class="bar">
-  <span id="board" class="pill">Board not connected</span>
+  <span id="board" class="pill">Mount not connected</span>
+  <span id="rec" class="pill run-only">Starting recording…</span>
+  <span id="awake" class="pill run-only" data-tone="bad" hidden>Screen may lock: set Auto-Lock to Never</span>
   <span id="finder" class="pill">Loading ball finder…</span>
-  <span id="rate" class="pill run-only">– pictures/s</span>
-  <span id="seen" class="pill run-only">Ball seen –</span>
-  <span id="angle" class="pill run-only">Mount –</span>
+  <span id="space" class="pill idle-only">Checking space…</span>
   <span id="lens" class="pill run-only">Lens –</span>
+  <span id="seen" class="pill run-only">Ball seen –</span>
+  <span id="rate" class="pill run-only">– pictures/s</span>
+  <span id="angle" class="pill run-only">Mount –</span>
 </header>
-<footer class="controls">
-  <p id="error" class="error" hidden></p>
-  <div id="downloads" class="downloads"></div>
-  <details id="settings" class="settings idle-only">
-    <summary>Setup</summary>
-    <ol class="steps">
-      <li>Phone and board on the same Wi-Fi: home Wi-Fi, or the phone's hotspot with <b>Maximize Compatibility</b> on.</li>
-      <li>Power the board. Wait 10 s.</li>
-      <li>First time only: <a href="soccercam-ca.crt">Install the board certificate</a> → Allow → Close. Then Settings → <b>Profile Downloaded</b> → Install. Then Settings → General → About → <b>Certificate Trust Settings</b> → turn on SoccerCam. (<a id="trust" target="_blank" rel="noopener">Check the board</a> should then open with no warning.)</li>
+<section class="idle idle-only">
+  <h1 id="ready" class="ready">Getting ready…</h1>
+  <div id="question" class="card" hidden>
+    <p>Stand behind the phone. Which way did it turn?</p>
+    <div class="row">
+      <button id="turned-right" type="button">Right</button>
+      <button id="turned-left" type="button">Left</button>
+      <button id="turned-none" type="button">It didn't move</button>
+    </div>
+  </div>
+  <div id="saved" class="card" hidden>
+    <p><b>Saved on this phone.</b> Tap each one, then choose Save Video.</p>
+    <div id="saved-list" class="saved-list"></div>
+    <button id="delete-saved" class="quiet" type="button">Delete these from the page</button>
+  </div>
+  <details id="settings" class="card">
+    <summary>Setup help</summary>
+    <ol>
+      <li>iPhone Settings → Personal Hotspot: turn on <b>Allow Others to Join</b> and <b>Maximize Compatibility</b>. Stay on that screen.</li>
+      <li>Power the mount. Wait until the hotspot screen or the top bar shows 1 connection, about 20 seconds.</li>
+      <li>Come back here. The top should say <b>Mount connected</b>.</li>
+      <li>Still not connected on this iPhone? <a href="soccercam-ca.crt">Install the mount certificate</a>, then Settings → <b>Profile Downloaded</b> → Install, then Settings → General → About → <b>Certificate Trust Settings</b> → turn on SoccerCam.</li>
     </ol>
-    <label>Board address <input id="set-board" autocomplete="off" spellcheck="false"></label>
-    <label class="check"><input id="set-wide" type="checkbox"> Use the 0.5× wide lens (sees more of the field)</label>
-    <label class="check"><input id="set-reverse" type="checkbox"> Turn the other way</label>
-    <label class="check"><input id="set-record" type="checkbox"> Record video for scoring</label>
-    <button id="save-settings" type="button">Save</button>
+    <label>Mount address <input id="set-board" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <button id="save-settings" type="button">Save address</button>
   </details>
+</section>
+<footer class="controls">
+  <p id="error" class="error" role="status" hidden></p>
+  <p class="turn-hint run-only">Turn the phone sideways</p>
+  <button id="test" class="second idle-only" type="button" disabled>Test turn</button>
   <button id="start" class="go idle-only" type="button" disabled>Start</button>
   <button id="stop" class="halt run-only" type="button">Stop</button>
 </footer>
