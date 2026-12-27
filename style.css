@@ -40,4 +40,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid
 .error, .turn-hint { flex-basis:100%; margin:0; padding:10px 14px; border-radius:12px; font-size:15px; }
 .error { background:#3A1512; color:#FFD2CD; } .turn-hint { background:var(--glass); font-weight:700; text-align:center; }
 body[data-running=no] .run-only, body[data-running=yes] .idle-only { display:none; }
-@media (orientation:landscape) { .turn-hint { display:none; } }
+.turn-hint[hidden] { display:none; }
+/* Which way the page thinks is up. A tap takes the next side. */
+#upward { position:absolute; top:50%; right:max(12px, env(safe-area-inset-right)); width:52px; height:52px; margin-top:-26px;
+  border-radius:50%; border:2px solid var(--lime); background:rgba(0,0,0,.55); color:#fff; font-size:28px; line-height:1; padding:0; z-index:3; }
+#upward[data-sure="false"] { border-color:#f5a623; opacity:.6; }
+#upward[hidden] { display:none; }

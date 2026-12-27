@@ -19,6 +19,8 @@
   <span id="finder" class="pill">Loading ball finder…</span>
   <span id="space" class="pill idle-only">Checking space…</span>
   <span id="lens" class="pill run-only">Lens –</span>
+  <button id="upward" type="button" hidden aria-label="Up is this way. Tap if that is wrong">↑</button>
+  <span id="up" class="pill run-only">Which way is up –</span>
   <span id="seen" class="pill run-only">Ball seen –</span>
   <span id="rate" class="pill run-only">– pictures/s</span>
   <span id="angle" class="pill run-only">Mount –</span>
@@ -52,7 +54,7 @@
 </section>
 <footer class="controls">
   <p id="error" class="error" role="status" hidden></p>
-  <p class="turn-hint run-only">Turn the phone sideways</p>
+  <p id="narrow" class="turn-hint run-only" hidden>Works like this too, but lying on its side the phone sees more of the pitch</p>
   <button id="test" class="second idle-only" type="button" disabled>Test turn</button>
   <button id="start" class="go idle-only" type="button" disabled>Start</button>
   <button id="stop" class="halt run-only" type="button">Stop</button>
